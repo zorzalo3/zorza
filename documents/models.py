@@ -1,6 +1,8 @@
 from django.db import models
 from django.conf import settings
 
+from .sanitize import sanitize_html
+
 ITEM_ORDER = [
 #    ('author', 'author ascending'),
     ('title', 'title ascending'),
@@ -49,3 +51,7 @@ class File(Item):
 
 class Document(Item):
     content = models.TextField()
+
+    @property
+    def safe_content(self):
+        return sanitize_html(self.content)

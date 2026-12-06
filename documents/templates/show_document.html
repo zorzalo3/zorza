@@ -28,7 +28,7 @@
 	<h2>{{ document.title }}</h2>
 
 	{% autoescape off %}
-	{{ document.content }}
+	{{ document.safe_content }}
 	{% endautoescape %}
 
 </article>
